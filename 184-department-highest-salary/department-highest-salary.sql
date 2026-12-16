@@ -1,10 +1,9 @@
 # Write your MySQL query statement below
-select d.name as Department,e.name as Employee,salary as Salary
+select Department,Employee,salary from(
+select d.name as Department,e.name as Employee,salary as Salary,
+rank() over(partition by e.departmentId order by salary desc) as ranks 
 from Employee e
 inner join
 Department d
 on e.departmentId=d.id
-where salary=(
-    select max(salary) from Employee e2
-    where e2.departmentId=e.departmentId
-)
+)t where ranks=1;
